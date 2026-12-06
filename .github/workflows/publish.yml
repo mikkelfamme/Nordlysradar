@@ -18,8 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Hent NOAA-data og vedligehold historik
@@ -40,9 +40,9 @@ jobs:
           cp index.html styles.css app.js manifest.webmanifest sw.js .nojekyll LICENSE-SUNCALC.txt _site/
           cp -r assets lib data widget _site/
       - name: Konfigurer GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload hjemmeside
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./_site
   deploy:
@@ -58,4 +58,4 @@ jobs:
     steps:
       - name: Udgiv
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
